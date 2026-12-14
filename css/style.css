@@ -789,29 +789,23 @@ h2 {
     width: 100%;
     justify-content: space-between;
     order: 3;
+    gap: 10px;
   }
 
   .brand {
     order: 1;
+    gap: 6px;
+    font-size: 0.88rem;
   }
 
   .header-controls {
     order: 2;
   }
 
-  .brand {
-    gap: 6px;
-    font-size: 0.88rem;
-  }
-
   .brand img {
     width: 32px;
     height: 32px;
     border-radius: 10px;
-  }
-
-  .site-header nav {
-    gap: 10px;
   }
 
   .site-header nav a {

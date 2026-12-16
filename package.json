@@ -1,0 +1,12 @@
+{
+  "name": "swalterlabs.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "jest --runInBand"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "jsdom": "^26.1.0"
+  }
+}

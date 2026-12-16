@@ -22,12 +22,3 @@
 [codeFactorDevelopOverview]: https://www.codefactor.io/repository/github/swalterlabs/swalterlabs.github.io/overview/develop
 [commitActivityDevelopBadge]: https://img.shields.io/github/commit-activity/m/swalterlabs/swalterlabs.github.io/develop?style=for-the-badge
 [lastCommitDevelopBadge]: https://img.shields.io/github/last-commit/swalterlabs/swalterlabs.github.io/develop?style=for-the-badge
-
-## Tests
-
-Install dependencies and run the Jest tests:
-
-```sh
-npm install
-npm test
-```

@@ -176,6 +176,7 @@ describe("December snow", () => {
       });
       holiday.__drawFrame();
       expect(holiday.__canvasContext.stroke).toHaveBeenCalledTimes(14);
+      expect(holiday.__canvasContext.strokeStyle).toBe("#ffd166");
     }
   });
 
@@ -185,14 +186,30 @@ describe("December snow", () => {
       reducedMotion: false
     });
     const context = newYear.__canvasContext;
+    const rocketColors = [];
+    context.stroke.mockImplementation(() => {
+      if (context.lineWidth === 2.5) {
+        rocketColors.push(context.strokeStyle);
+      }
+    });
 
     newYear.__drawFrame();
     const launchStrokes = context.stroke.mock.calls.length;
+    expect(context.strokeStyle).toBe("#ffd166");
+    expect(rocketColors[rocketColors.length - 1]).toBe("#ffd166");
     newYear.__advanceTime(1100);
     newYear.__drawFrame();
 
     expect(launchStrokes).toBeGreaterThan(0);
     expect(context.stroke.mock.calls.length).toBeGreaterThan(launchStrokes);
+
+    let delayUntilNextRocket = 1700;
+    for (const color of ["#fff0a6", "#4f78aa", "#bd4d58"]) {
+      newYear.__advanceTime(delayUntilNextRocket);
+      newYear.__drawFrame();
+      expect(rocketColors[rocketColors.length - 1]).toBe(color);
+      delayUntilNextRocket = 2800;
+    }
   });
 });
 
